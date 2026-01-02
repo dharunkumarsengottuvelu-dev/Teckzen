@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LASSES S-RING - Launching Soon</title>
+  <link rel="icon" href="https://img.icons8.com/ios-filled/50/ring.png" type="image/png">
+  <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="ring.css">
+   <link rel="icon" href="./img/Teckzen Logo.png" type="image/png" />
+</head>
+<body>
+
+  <header>
+    <a href="/"><img src="./img/Teckzen Logo.png" alt="Teckzen Logo" class="logo" /></a>
+    <nav>
+      <ul>
+        <!-- <li><a href="index.html">What We Do</a></li> -->
+        <li><a href="index.html">Home</a></li>
+        <li class="dropdown">
+          <a href="#">Our Brands</a>
+          <ul class="dropdown-menu">
+            <li><a href="geps.html">Gepslancer</a></li>
+            <li><a href="ring.html">Lasses Smart Ring</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <h1>LASSES S-RING</h1>
+  <p class="fade-in">
+    Empowering women through <span class="highlight">smart safety innovation</span>. <br>
+    A discreet wearable for real-time alerts, audio, and GPS support.
+  </p>
+
+  <div class="section fade-in">
+    <div class="avatar-box">
+      <img src="./img/download.png" alt="Emergency Icon" class="avatar" />
+    </div>
+    <h2 class="highlight">Launching Soon</h2>
+    <p>
+      The LASSES S-RING is not just a smart wearable—it's a promise of protection. Designed to be both elegant and functional, this ring empowers women with one-touch SOS alerts, GPS tracking, and audio surveillance in real-time.
+      Whether you're walking home late at night or traveling alone, the S-RING acts as a discreet, powerful safety net. It's more than technology—it's peace of mind you can wear.
+    </p>
+  </div>
+
+  <!-- Countdown Section -->
+  <div class="section fade-in">
+    <h2 class="highlight">Countdown to Launch</h2>
+    <div id="countdown">Loading...</div>
+  </div>
+
+  <div class="section fade-in">
+    <div class="avatar-box">
+      <img src="https://img.icons8.com/ios-filled/100/ffffff/user-female-circle.png" alt="Target Avatar" class="avatar" />
+    </div>
+    <h2 class="highlight">Who Is It For?</h2>
+    <p>
+      Designed for <strong>students, working professionals, solo travelers</strong>, and <strong>women in vulnerable locations</strong> who need discreet, instant access to emergency communication.
+    </p>
+  </div>
+
+  <div class="section fade-in">
+    <div class="avatar-box">
+      <img src="https://img.icons8.com/ios-filled/100/ffffff/ok.png" alt="Checked Icon" class="avatar" />
+    </div>
+    <h2 class="highlight">Why Choose S-RING?</h2>
+    <p class="features-text">
+      ✓ One-touch SOS trigger <br>
+      ✓ Real-time GPS + Audio streaming <br>
+      ✓ Lightweight ring design <br>
+      ✓ Bluetooth-enabled with mobile sync <br>
+      ✓ Evidence-ready data logging
+    </p>
+  </div>
+
+  <div class="footer fade-in">
+    &copy; 2025 Teckzen. All rights reserved.
+  </div>
+
+  <script>
+    // Fade-in on scroll
+    const fadeEls = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('active');
+      });
+    }, { threshold: 0.2 });
+
+    fadeEls.forEach(el => observer.observe(el));
+
+    // Countdown Timer (6 months from July 18, 2025 => January 18, 2026)
+    const launchDate = new Date("2026-01-18T00:00:00").getTime();
+    const countdownEl = document.getElementById("countdown");
+
+    const interval = setInterval(() => {
+      const now = new Date().getTime();
+      const distance = launchDate - now;
+
+      if (distance < 0) {
+        clearInterval(interval);
+        countdownEl.innerHTML = "🚀 LASSES S-RING is Live!";
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      countdownEl.innerHTML = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+    }, 1000);
+  </script>
+
+</body>
+</html>

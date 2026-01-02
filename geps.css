@@ -1,0 +1,259 @@
+/* === Base Reset & Smooth Scroll === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #000;
+  color: #fff;
+  line-height: 1.6;
+  padding-top: 100px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  font-size: 18px;
+  text-align: center; /* Center all text globally */
+}
+
+/* === Header === */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: #111;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #333;
+  z-index: 1000;
+}
+
+.logo {
+  width: 60px;
+  height: auto;
+  border-radius: 30%;
+  transition: transform 0.3s ease;
+}
+
+.logo:hover {
+  transform: scale(1.05);
+}
+
+/* === Navigation === */
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+nav ul li {
+  position: relative;
+}
+
+nav ul li a {
+  text-decoration: none;
+  color: #fff;
+  font-size: 18px;
+  padding: 8px 16px;
+  border-radius: 5px;
+  transition: all 0.3s ease;
+}
+
+nav ul li a:hover {
+  background-color: #fff;
+  color: #000;
+}
+
+/* === Dropdown === */
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 120%;
+  right: 0;
+  background-color: #111;
+  padding: 10px 0;
+  border-radius: 6px;
+  min-width: 180px;
+  border: 1px solid #333;
+  z-index: 1001;
+}
+
+.dropdown:hover .dropdown-menu {
+  display: block;
+}
+
+.dropdown-menu li a {
+  display: block;
+  padding: 10px 20px;
+  color: #f5f5f5;
+  font-size: 17px;
+  transition: background-color 0.3s ease;
+  text-align: left;
+}
+
+.dropdown-menu li a:hover {
+  background-color: #333;
+  color: #fff;
+}
+
+/* === Sections === */
+section {
+  padding: 60px 20px;
+  transition: padding 0.3s ease;
+}
+
+.section {
+  margin-top: 40px;
+  padding: 30px 20px;
+  background: #111;
+  border-radius: 20px;
+  border: 1px solid #222;
+  text-align: center;
+}
+
+h1 {
+  font-size: 40px;
+  margin-bottom: 60px;
+  color: #fff;
+  transition: color 0.3s ease;
+}
+
+h2.highlight {
+  color: #fff;
+  font-size: 2rem;
+  margin-top: 20px;
+}
+
+p {
+  font-size: 1.1rem;
+  margin: 10px 0;
+  color: #ccc;
+}
+
+/* === Avatar === */
+.avatar-box {
+  margin: 20px 0;
+}
+
+.avatar {
+  width: 80px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  padding: 5px;
+}
+
+/* === Countdown (Centered + Pulse) === */
+#countdown {
+  font-size: 2rem;
+  margin-top: 20px;
+  animation: pulse 1.5s infinite;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.05); opacity: 1; }
+  100% { transform: scale(1); opacity: 0.9; }
+}
+
+/* === Fade-In Animation === */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.fade-in.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* === Footer === */
+.footer {
+  background-color: #0d0d0d;
+  color: #ccc;
+  padding: 60px 20px 30px;
+  border-top: 1px solid #333;
+  margin-top: 80px;
+  font-size: 17px;
+  text-align: center;
+}
+
+.footer .row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+}
+
+.footer .row h2 {
+  font-size: 26px;
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+.footer .nav-link {
+  color: #aaa;
+  padding: 5px 0;
+  font-size: 17px;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer .nav-link:hover {
+  color: #fff;
+}
+
+.footer .list-group-borderless {
+  list-style: none;
+  padding-left: 0;
+}
+
+.footer .list-group-borderless li {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* === Responsive === */
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 15px;
+  }
+
+  nav ul {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .dropdown-menu {
+    position: static;
+    background-color: #0d0d0d;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .section {
+    padding: 20px 10px;
+  }
+
+  .footer .row {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+}

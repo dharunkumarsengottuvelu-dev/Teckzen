@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GepsLancer - Launching Soon</title>
+  <link rel="icon" href="https://upload.wikimedia.org/wikipedia/commons/2/22/Gepslancer_Logo.png" type="image/png">
+  <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="geps.css">
+   <link rel="icon" href="./img/Teckzen Logo.png" type="image/png" />
+</head>
+<body>
+
+  <header>
+  <a href="/"><img src="./img/Teckzen Logo.png" alt="Teckzen Logo" class="logo" /></a>
+  <nav>
+    <ul>
+      <!-- <li><a href="/index.html">What We Do</a></li> -->
+      <li><a href="./index.html">Home</a></li>
+      <li class="dropdown">
+        <a href="#">Our Brands</a>
+        <ul class="dropdown-menu">
+          <li><a href="geps.html">Gepslancer</a></li>
+          <li><a href="ring.html">Lasses Smart Ring</a></li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+
+  <h1>GepsLancer</h1>
+  <p class="fade-in">
+    Empowering students to <span class="highlight">freelance with confidence</span>. <br>
+    We're building a platform that connects student talent with verified companies.
+  </p>
+
+  <div class="section fade-in">
+    <div class="avatar-box">
+      <img src="https://cdn-icons-png.flaticon.com/512/2922/2922510.png" alt="Avatar Teamwork" class="avatar" />
+    </div>
+    <h2 class="highlight">Launching Soon</h2>
+    <p>Join us as we bridge the gap between <strong>academia</strong> and <strong>industry</strong>.</p>
+    <p>GepsLancer offers verified projects, secure payments, mentorship, and portfolio tools designed just for students.</p>
+  </div>
+
+  <!-- Countdown Section -->
+  <div class="section fade-in">
+    <h2 class="highlight">Countdown to Launch</h2>
+    <div id="countdown">Loading...</div>
+  </div>
+
+  <div class="section fade-in">
+    <div class="avatar-box">
+      <img src="https://cdn-icons-png.flaticon.com/512/4140/4140048.png" alt="Avatar Why" class="avatar" />
+    </div>
+    <h2 class="highlight">Why GepsLancer?</h2>
+    <p class="features-text">
+      GepsLancer is designed to empower student freelancers with a secure and trusted platform. 
+      From <strong>wallet-based payments</strong> that ensure financial safety to <strong>real collaborations with companies</strong>, 
+      we focus on building <strong>strong resumes and portfolios</strong>. 
+      With dedicated <strong>mentorship and growth sessions</strong>, every task you take on is <strong>verified and meaningful</strong> — 
+      helping you step confidently into the freelance world.
+    </p>
+  </div>
+
+  <div class="footer fade-in">
+    &copy; 2025 Teckzen. All rights reserved.
+  </div>
+
+  <script>
+    // Fade-in on scroll
+    const fadeEls = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('active');
+      });
+    }, { threshold: 0.2 });
+
+    fadeEls.forEach(el => observer.observe(el));
+
+    // Countdown Timer (3 months from July 18, 2025 => October 18, 2025)
+    const launchDate = new Date("2025-10-18T00:00:00").getTime();
+    const countdownEl = document.getElementById("countdown");
+
+    const interval = setInterval(() => {
+      const now = new Date().getTime();
+      const distance = launchDate - now;
+
+      if (distance < 0) {
+        clearInterval(interval);
+        countdownEl.innerHTML = "🚀 GepsLancer is Live!";
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      countdownEl.innerHTML = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+    }, 1000);
+  </script>
+
+</body>
+</html>
